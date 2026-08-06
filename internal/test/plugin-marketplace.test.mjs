@@ -6,6 +6,7 @@ const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const marketplace = JSON.parse(readFileSync(".agents/plugins/marketplace.json", "utf8"));
 const claudeMarketplace = JSON.parse(readFileSync(".claude-plugin/marketplace.json", "utf8"));
 const plugin = JSON.parse(readFileSync("plugins/goalbuddy/.codex-plugin/plugin.json", "utf8"));
+const portablePlugin = JSON.parse(readFileSync("plugins/goalbuddy/plugin.json", "utf8"));
 const claudePlugin = JSON.parse(readFileSync("plugins/goalbuddy/.claude-plugin/plugin.json", "utf8"));
 
 test("GoalBuddy plugin is exposed through a Codex marketplace manifest", () => {
@@ -44,6 +45,26 @@ test("Claude plugin metadata stays aligned with package release", () => {
   assert.equal(claudePlugin.version, pkg.version);
   assert.equal(claudePlugin.description, plugin.description);
   assert.ok(!claudePlugin.keywords.includes("extensions"));
+});
+
+test("the plugin ships a portable Agent Plugins manifest", () => {
+  assert.equal(portablePlugin.$schema, "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json");
+  assert.equal(portablePlugin.name, pkg.name);
+  assert.equal(portablePlugin.version, pkg.version);
+  assert.equal(portablePlugin.license, "MIT");
+
+  // The portable manifest carries only the interoperable core. Skills live at the fixed `skills/`
+  // location and client-specific configuration stays in the per-client manifests, so declaring
+  // either here would be redundant or rejected.
+  for (const field of ["skills", "mcpServers", "interface", "commands", "agents", "hooks", "apps"]) {
+    assert.equal(field in portablePlugin, false, `portable manifest should not declare ${field}`);
+  }
+});
+
+test("every plugin manifest reports the same release", () => {
+  assert.equal(plugin.version, pkg.version);
+  assert.equal(claudePlugin.version, pkg.version);
+  assert.equal(portablePlugin.version, pkg.version);
 });
 
 test("GoalBuddy plugin delegates composer invocation to Goal Prep", () => {

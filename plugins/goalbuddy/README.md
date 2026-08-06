@@ -8,6 +8,7 @@ Version 0.4.3 preserves Claude Code's native `/goal` command and installs GoalBu
 
 - `.codex-plugin/plugin.json`: Codex plugin manifest and Codex UI copy.
 - `.claude-plugin/plugin.json`: Claude Code plugin manifest.
+- `plugin.json`: the portable [Agent Plugins](https://agent-plugins.org) manifest. Clients implementing that standard load `skills/` from here.
 - `skills/goal-prep/`: the installable GoalBuddy skill payload (shared by both platforms).
 - `agents/`: Claude Code subagent definitions (`goal-scout.md`, `goal-judge.md`, `goal-worker.md`).
 - `commands/goalbuddy.md`: Claude Code's GoalBuddy execution command, kept separate from native `/goal`.

@@ -6,6 +6,10 @@ Dates are public npm publication dates. Historical entries describe the product 
 
 Release history must describe product behavior with anonymized evidence. Never include client, customer, company, donor, or private project names. Public contributor handles may appear only for attribution.
 
+## Unreleased
+
+- **The plugin ships a portable Agent Plugins manifest.** `plugins/goalbuddy/plugin.json` declares the [Agent Plugins 1.0.0](https://agent-plugins.org) schema, the vendor-neutral package format for Agent Skills and MCP servers. Clients that implement it can load Goal Prep directly. The per-client manifests stay in place: `.claude-plugin/plugin.json` for Claude Code, which does not implement the standard, and `.codex-plugin/plugin.json`, which Codex now reads as its extension overlay and older Codex versions still read as the whole manifest.
+
 ## 0.4.3: Restore Claude's Native `/goal` (2026-08-05)
 
 - **Claude Code keeps its native `/goal`.** GoalBuddy now installs its execution loop as `/goalbuddy`, removing the namespace collision introduced in 0.4.0.
